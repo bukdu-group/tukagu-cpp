@@ -5,10 +5,13 @@ version and paid entry points. Use `https://tukagu.com` and read the tenant ID
 from `tukagu.json` after setup. Check menu, keyboard, worker and command-line
 paths. Preserve access to recovery and help.
 
-Check `tukagu --version` and confirm `tukagu install --help` lists `core` and `sdk`.
+This guide ships with the signed SDK in `.tukagu/AGENTS.md`. After setup,
+run `tukagu verify .` before using it. If setup and verification just
+succeeded, continue with the integration steps below.
+Check `tukagu --version` and confirm `tukagu install --help` lists `--framework`.
 For installation or command help, fetch the
 [CLI reference](https://tukagu.com/developers/cli.md) with a shell tool.
-Use a verified CLI 0.6.0 or newer and install GnuPG if missing.
+Use the latest signed CLI and install GnuPG if missing.
 For first setup, reuse the session, business and product already confirmed
 in this workflow. Skip discovery for a configured checkout.
 

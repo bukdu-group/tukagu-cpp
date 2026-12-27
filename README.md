@@ -19,8 +19,9 @@ include(.tukagu/Tukagu.cmake)
 target_link_libraries(my_app PRIVATE Tukagu::Core)
 ```
 
-Include `<tukagu.h>` in the application. Follow the [integration guide](AGENTS.md)
-for key embedding, activation, license checks and build registration.
+Include `<tukagu.h>` in the application. After verification, follow `.tukagu/AGENTS.md` for key embedding, activation,
+license checks and build registration. Setup installs the guide and CMake hook
+from the same signed archive on [Tukagu releases](https://github.com/bukdu-group/tukagu-releases/releases).
 
 Commit `tukagu.json`, both public keys, the CMake changes and the updated
 `.gitignore`. Keep the generated hook under `.tukagu/` local. On each build
