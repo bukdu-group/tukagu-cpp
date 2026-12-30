@@ -24,10 +24,8 @@ if(NOT EXISTS "${TUKAGU_PROJECT}/tukagu.json")
   message(FATAL_ERROR "Run tukagu setup or set TUKAGU_PROJECT to the app root.")
 endif()
 get_filename_component(TUKAGU_PROJECT "${TUKAGU_PROJECT}" ABSOLUTE BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-# Track creation, deletion and edits, including switching outside the build directory.
-set(_dev_file "${TUKAGU_PROJECT}/tukagu-dev.json")
-file(GLOB _dev_input CONFIGURE_DEPENDS "${_dev_file}")
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${TUKAGU_PROJECT}/tukagu.json" ${_dev_input})
+# Only the project pin selects the Core. Simulator settings change at runtime.
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${TUKAGU_PROJECT}/tukagu.json")
 execute_process(
   COMMAND "${TUKAGU_CLI}" verify "${TUKAGU_PROJECT}" --abi 3 --target "${_tukagu_target}" --format json
   RESULT_VARIABLE _tukagu_status OUTPUT_VARIABLE _tukagu_report OUTPUT_STRIP_TRAILING_WHITESPACE)
@@ -52,7 +50,7 @@ set_target_properties(Tukagu::Core PROPERTIES
   INTERFACE_LINK_LIBRARIES "${_tukagu_system}")
 if(_mode STREQUAL "dev")
   # Supply the UTF-8 project path even in a packaged, out-of-tree application.
-  string(HEX "${_dev_file}" _hex)
+  string(HEX "${TUKAGU_PROJECT}/tukagu-dev.json" _hex)
   string(REGEX REPLACE "(..)" "0x\\1," _bytes "${_hex}")
   if(CMAKE_C_COMPILER_LOADED)
     set(_ext c)
