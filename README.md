@@ -34,6 +34,17 @@ before configuring CMake.
 to update the C/C++ SDK in a project, or `tukagu use sdk X.Y.Z` to pin it.
 Use `tukagu update core` to update the native library separately.
 
+## Device replacement
+
+When activation returns `replacement_required`, list the offered devices and
+their `offline_until` values in local time (Unix seconds, unknown if absent or
+null). After the user chooses a device and confirms the move, send its full
+`device_id` and the `replacement_token` with `confirm_replacement`.
+
+Use the [default licensing layouts](AGENTS.md#default-licensing-layouts)
+to implement the screens in your application. Choose the view using the
+activation status, license code and structured error fields.
+
 ## Test licensing locally
 
 Run `tukagu dev on` to set `"mode": "dev"` in `tukagu.json` and rebuild to link
@@ -60,7 +71,8 @@ then enter `tester@example.test` and one of these Dev Core keys.
 | `TUKAGU-TEST-SUCCESS` | Activate and allow licensed work |
 | `TUKAGU-TEST-EXPIRED` | Expire the license and deny access |
 | `TUKAGU-TEST-REVOKED` | Revoke the license and deny access |
-| `TUKAGU-TEST-LIMIT` | Offer to replace a test laptop and activate only after confirmation |
+| `TUKAGU-TEST-LIMIT` | Choose between Test laptop and Test desktop, compare offline expiration times and confirm the transfer |
+| `TUKAGU-TEST-OCCUPIED` | Show a slot occupied by an offline device, with a retry time one hour from now |
 | `TUKAGU-TEST-ERROR` | Simulate a network error without changing the license |
 
 Use any other dummy value to test an invalid key. Never enter a real key.
