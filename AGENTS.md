@@ -59,7 +59,7 @@ target_link_libraries(my_app PRIVATE Tukagu::Core)
 4. If the client configuration includes an EULA, check `eula_status` and call
    `eula_accept` only after explicit agreement. Call `load` on a worker.
    For activation, use `start_login` for browser sign-in or `activate_key` with
-   the email and key entered privately. Keep keys out of arguments and logs.
+   the email and key from the activation form. Keep keys out of arguments and logs.
    For `replacement_required`, show a device table with names, short IDs and
    local offline expiration times (`offline_until` in Unix seconds, or
    “Unknown” if missing or null). Allow cancellation.
@@ -96,9 +96,10 @@ valid license active. Recheck the cached state after a denial and apply a
 newer event before showing a conflicting form error. Never use display codes
 to grant access. Disable duplicate submissions. Show field errors beside
 the input, associate them with that control and clear them on edit. Keep
-operational errors in a visible status area. Never render raw diagnostics,
-tokens or key material. Time values are Unix seconds except `last_seen_at`
-(ISO 8601). Format times in the user's time zone.
+operational errors in a visible status area. Never display raw diagnostics,
+tokens or signing keys. Keep activation keys out of messages and logs.
+Time values are Unix seconds except `last_seen_at` (ISO 8601). Format times
+in the user's time zone.
 
 Activation keys are case-insensitive. Accept typed and pasted keys in any
 letter case. On submission, trim surrounding whitespace and map ASCII
